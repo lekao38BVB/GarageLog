@@ -1,0 +1,6 @@
+@GarageLog.Api_HostAddress = http://localhost:5223
+
+GET {{GarageLog.Api_HostAddress}}
+Accept: application/json
+
+###

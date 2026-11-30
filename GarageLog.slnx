@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GarageLog.Api/GarageLog.Api.csproj" />
+    <Project Path="src/GarageLog.AppHost/GarageLog.AppHost.csproj" />
+    <Project Path="src/GarageLog.Application/GarageLog.Application.csproj" />
+    <Project Path="src/GarageLog.Domain/GarageLog.Domain.csproj" />
+    <Project Path="src/GarageLog.Identity.Api/GarageLog.Identity.Api.csproj" />
+    <Project Path="src/GarageLog.Infrastructure/GarageLog.Infrastructure.csproj" />
+    <Project Path="src/GarageLog.ServiceDefaults/GarageLog.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GarageLog.IntegrationTests/GarageLog.IntegrationTests.csproj" />
+    <Project Path="tests/GarageLog.UnitTests/GarageLog.UnitTests.csproj" />
+  </Folder>
+</Solution>

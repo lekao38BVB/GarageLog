@@ -1,0 +1,20 @@
+<header class="topbar">
+  <a class="brand" routerLink="/vehicles">GarageLog</a>
+  @if (auth.isAuthenticated()) {
+    <nav>
+      <a routerLink="/vehicles" routerLinkActive="active">Vehicles</a>
+      <button class="link-button" type="button" (click)="auth.logout()">Log out</button>
+    </nav>
+  }
+</header>
+
+<main class="page-shell">
+  <router-outlet />
+</main>
+
+@if (snackbar.visible()) {
+  <div class="snackbar {{snackbar.type}}" role="alert">
+    <span>{{ snackbar.message() }}</span>
+    <button type="button" aria-label="Dismiss notification" (click)="snackbar.dismiss()">×</button>
+  </div>
+}

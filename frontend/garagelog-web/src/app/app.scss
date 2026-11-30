@@ -1,0 +1,103 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  background: #f5f7fb;
+  color: #172033;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.5rem;
+  padding: 0 2rem;
+  background: #14213d;
+  color: white;
+}
+
+.brand {
+  color: inherit;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+nav a,
+.link-button {
+  color: #dce5ff;
+  font: inherit;
+  text-decoration: none;
+}
+
+nav a.active,
+nav a:hover,
+.link-button:hover {
+  color: white;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.page-shell {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+.snackbar {
+  position: fixed;
+  z-index: 30;
+  left: 50%;                 
+  transform: translateX(-50%);
+  top: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: min(420px, calc(100% - 2rem));
+  padding: 0.9rem 1rem;
+  border-radius: 0.5rem;
+  color: white;
+  box-shadow: 0 0.75rem 2rem rgb(9 17 36 / 25%);
+}
+
+.success {
+  background: green;
+}
+
+.error {
+  background: red;
+}
+
+.snackbar button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: 0 1rem;
+  }
+
+  nav {
+    gap: 0.8rem;
+  }
+
+  .snackbar {
+    right: 1rem;
+    bottom: 1rem;
+  }
+}

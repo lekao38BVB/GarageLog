@@ -1,0 +1,12 @@
+{
+  "/api/identity": {
+    "target": "http://localhost:5296",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/api/vehicles": {
+    "target": "http://localhost:5223",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

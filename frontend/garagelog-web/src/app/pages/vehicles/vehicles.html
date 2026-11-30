@@ -1,0 +1,112 @@
+<section class="vehicles-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Your garage</p>
+      <h1>Vehicles</h1>
+      <p class="subtitle">Keep your vehicle details and mileage up to date.</p>
+    </div>
+    <button class="primary-button" type="button" (click)="openCreate()">Add vehicle</button>
+  </div>
+
+  @if (feedback()) {
+    <p class="feedback" role="status">{{ feedback() }}</p>
+  }
+  @if (error()) {
+    <div class="error-banner" role="alert">
+      <span>{{ error() }}</span>
+      <button type="button" (click)="loadVehicles()">Retry</button>
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="state-card">Loading vehicles…</div>
+  } @else if (vehicles().length === 0 && !error()) {
+    <div class="state-card empty-state">
+      <h2>No vehicles yet</h2>
+      <p>Add your first vehicle to start tracking maintenance.</p>
+      <button class="secondary-button" type="button" (click)="openCreate()">Add your first vehicle</button>
+    </div>
+  } @else {
+    <div class="vehicle-grid">
+      @for (vehicle of vehicles(); track vehicle.id) {
+        <article class="vehicle-card">
+          <div class="vehicle-icon" aria-hidden="true">🚗</div>
+          <div class="vehicle-content">
+            <h2>{{ vehicle.make }} {{ vehicle.model }}</h2>
+            <p class="vehicle-year">{{ vehicle.year }}</p>
+            <p class="mileage">{{ vehicle.currentMileage | number }} km</p>
+          </div>
+          <div class="card-actions">
+            <button class="text-button" type="button" (click)="openMaintenance(vehicle)">Maintenance</button>
+            <button class="text-button" type="button" (click)="openEdit(vehicle)">Edit</button>
+            <button class="text-button danger" type="button" (click)="askDelete(vehicle)">Delete</button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>
+
+@if (dialogOpen()) {
+  <div class="modal-backdrop" role="presentation" (click)="closeDialog()">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="vehicle-dialog-title" (click)="$event.stopPropagation()">
+      <div class="modal-heading">
+        <h2 id="vehicle-dialog-title">{{ editingId() ? 'Edit vehicle' : 'Add vehicle' }}</h2>
+        <button class="close-button" type="button" aria-label="Close" (click)="closeDialog()">×</button>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <label for="make">Make</label>
+        <input id="make" formControlName="make" />
+        @if (form.controls.make.touched && form.controls.make.invalid) {
+          <small class="field-error">Make is required.</small>
+        }
+
+        <label for="model">Model</label>
+        <input id="model" formControlName="model" />
+        @if (form.controls.model.touched && form.controls.model.invalid) {
+          <small class="field-error">Model is required.</small>
+        }
+
+        <div class="form-row">
+          <div>
+            <label for="year">Year</label>
+            <input id="year" type="number" formControlName="year" />
+          </div>
+          <div>
+            <label for="currentMileage">Mileage (km)</label>
+            <input id="currentMileage" type="number" formControlName="currentMileage" />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="secondary-button" type="button" (click)="closeDialog()">Cancel</button>
+          <button class="primary-button" type="submit" [disabled]="saving()">
+            {{ saving() ? 'Saving…' : 'Save vehicle' }}
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+}
+
+@if (vehicleToDelete(); as vehicle) {
+  <div class="modal-backdrop" role="presentation" (click)="cancelDelete()">
+    <section class="modal-card confirmation-card" role="dialog" aria-modal="true" aria-labelledby="delete-title" (click)="$event.stopPropagation()">
+      <h2 id="delete-title">Delete {{ vehicle.make }} {{ vehicle.model }}?</h2>
+      <p>This vehicle will be removed from your active garage list.</p>
+      <div class="modal-actions">
+        <button class="secondary-button" type="button" (click)="cancelDelete()">Cancel</button>
+        <button class="danger-button" type="button" [disabled]="deleting()" (click)="delete()">
+          {{ deleting() ? 'Deleting…' : 'Delete vehicle' }}
+        </button>
+      </div>
+    </section>
+  </div>
+}
+
+@if (maintenanceVehicle(); as vehicle) {
+  <app-maintenance-dialog
+    [vehicleId]="vehicle.id"
+    (closed)="closeMaintenance()">
+  </app-maintenance-dialog>
+}
